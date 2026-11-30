@@ -1,0 +1,11 @@
+build/
+builddir/
+.build/
+dist/
+target/
+.runner-target/
+node_modules/
+.venv/
+__pycache__/
+.cache/
+/output/

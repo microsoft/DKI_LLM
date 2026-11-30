@@ -1,0 +1,28 @@
+# Apply this project's rules independently of the collection's ignore patterns.
+!*
+
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+data/
+runs/
+instances/
+artifacts/
+.env
+.env.*
+configs/local*
+*.egg-info/
+build/
+dist/
+config/tokens.json
+
+# Local experiment artifacts; version the shared experiment guidance.
+/exp/*
+!/exp/README.md
+
+# Private maintenance tools, notes, and release preparation.
+/.local/

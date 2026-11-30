@@ -1,0 +1,14 @@
+# A differently-shaped view over the same inventory: a flat registry mapping
+# each "environment/service" key to the container image that environment
+# pins. Platform teams render this to audit exactly which image version is
+# deployed where. Same block-rendering path, different output shape — so the
+# correctness set is not just the manifest expansion at two sizes.
+{ doc: "Flat environment/service -> image registry over the inventory."
+  import: "d=inventory2.json" }
+
+entry(env, svc): [sym("{env.name}/{svc.name}"), svc.image]
+
+env-entries(env): d.services map(entry(env))
+
+` { target: :main }
+main: d.environments mapcat(env-entries) block

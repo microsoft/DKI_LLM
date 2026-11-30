@@ -1,0 +1,12 @@
+CCC compile speed example
+=========================
+
+Claude's C Compiler (CCC): https://github.com/anthropics/claudes-c-compiler
+Revision: 6f1b99acb2f4ec2414592136c2009fe7713deec3
+License: CC0-1.0
+License text: environment/workspace/ccc/LICENSE
+
+SQLite 3.46.0 amalgamation: https://www.sqlite.org/2024/sqlite-amalgamation-3460000.zip
+SQLite source is in the public domain: https://www.sqlite.org/copyright.html
+Original source notices are retained in sqlite3.c and sqlite3.h under
+environment/workspace/workload/ and tests/workload/.

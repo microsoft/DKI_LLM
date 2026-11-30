@@ -1,0 +1,14 @@
+pysad
+=====
+
+PerfRace uses pysad for time-series anomaly detection.
+
+Task(s): pysad--nab-relative-entropy
+License / source terms: BSD-3-Clause
+Source: https://github.com/selimfirat/pysad
+Source revision: f4a3cca86c67c55596db800c30784fd30cf923d2
+
+Accompanying license and original notice texts
+---------------------------------------------
+licenses/lic-093-ca8343d67aa8.txt
+  Source: https://github.com/selimfirat/pysad/blob/f4a3cca86c67c55596db800c30784fd30cf923d2/LICENSE

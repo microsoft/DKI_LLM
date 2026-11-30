@@ -14,6 +14,11 @@ This repo hosts multiple open-source codes of the [Microsoft DKI LLM Group](http
 
 ## Code Release (Click Title to Locate the Code)
 
+### Agent Harnesses
+
+> **[BOXBOX: Recursive Harness Self-Improvement for Long-Running Performance Optimization](BOXBOX)**
+> Yuhao Tan, Hanyun Jiang, Fangkai Yang, Yuan Yao, Taolue Chen, Bo Qiao, Yu Kang, Lu Wang, Pu Zhao, Xiaoxing Ma, Qingwei Lin, Saravan Rajmohan, Qi Zhang. [arXiv 2026](https://arxiv.org/abs/2611.09218).
+
 ### Deep Research
 
 > **[A Tale of Two Graphs: Separating Knowledge Exploration from Outline Structure for Open-Ended Deep Research](DualGraph)**
