@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="https://www.microsoft.com/favicon.ico" type="image/x-icon">
+  <link rel="shortcut icon" href="https://www.microsoft.com/favicon.ico" type="image/x-icon">
+  <meta name="description" content="Computer-Using World Model (CUWM): Two-stage multimodal world modeling for safe, offline test-time action search in desktop GUI agents.">
+  <meta property="og:title" content="Computer-Using World Model (CUWM)"/>
+  <meta property="og:description" content="A two-stage desktop UI world model that factorizes state transitions into textual transition prediction and visual screenshot realization for offline test-time action search."/>
+  <meta property="og:url" content="https://microsoft.github.io/DKI_LLM/cuwm/cuwm_index.html"/>
+  <meta property="og:image" content="static/images/cuwm_architecture.png" />
+  <meta property="og:image:width" content="2000"/>
+  <meta property="og:image:height" content="842"/>
+
+  <meta name="twitter:title" content="Computer-Using World Model (CUWM)">
+  <meta name="twitter:description" content="Two-stage multimodal world modeling for safe, offline test-time action search in desktop GUI agents.">
+  <meta name="twitter:image" content="static/images/cuwm_architecture.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="keywords" content="Computer-Using World Model, CUWM, GUI Agents, World Model, Test-Time Scaling, Microsoft Office, KDD 2027">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Computer-Using World Model (CUWM)</title>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script src="static/js/bulma-carousel.min.js"></script>
+  <script src="static/js/bulma-slider.min.js"></script>
+  <script src="static/js/index.js"></script>
+  <style>
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin: 1em 0;
+    }
+    .results-table th, .results-table td {
+      padding: 7px 10px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+    .results-table th {
+      background-color: #f5f5f5;
+      font-weight: 600;
+    }
+    .results-table tr.ours {
+      background-color: #e8f5e9;
+      font-weight: 600;
+    }
+    .results-table tr.ours-best {
+      background-color: #c8e6c9;
+      font-weight: 700;
+    }
+    .results-table td.ours-cell {
+      background-color: #e8f5e9;
+      font-weight: 700;
+    }
+    .results-table td:first-child {
+      text-align: left;
+    }
+    .results-table .sep-row td {
+      border-bottom: 2px solid #999;
+      padding: 0;
+      height: 0;
+    }
+    .hf-icon {
+      width: 1.05em;
+      height: 1.05em;
+      vertical-align: -0.15em;
+    }
+    .figure-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">Computer-Using World Model</h1>
+          <div class="is-size-5" style="margin-top: 0.5em;">
+            <span class="tag is-medium is-success is-light" style="font-weight:600;">Accepted at KDD 2027 (Research Track, V.1)</span>
+          </div>
+
+          <div class="is-size-5 publication-authors" style="margin-top: 0.8em;">
+            <span class="author-block">Yiming Guan<sup>*&#8225;</sup>,</span>
+            <span class="author-block">Rui Yu<sup>*&#8225;</sup>,</span>
+            <span class="author-block">John Zhang<sup>*</sup>,</span>
+            <span class="author-block">Lu Wang<sup>&dagger;</sup>,</span>
+            <span class="author-block">Chaoyun Zhang,</span>
+            <span class="author-block">Liqun Li,</span>
+          </div>
+          <div class="is-size-5 publication-authors" style="margin-top: 0.35em;">
+            <span class="author-block">Bo Qiao,</span>
+            <span class="author-block">Si Qin,</span>
+            <span class="author-block">He Huang,</span>
+            <span class="author-block">Fangkai Yang,</span>
+            <span class="author-block">Pu Zhao,</span>
+            <span class="author-block">Lukas Wutschitz,</span>
+          </div>
+          <div class="is-size-5 publication-authors" style="margin-top: 0.35em;">
+            <span class="author-block">Samuel Kessler,</span>
+            <span class="author-block">Huseyin A. Inan,</span>
+            <span class="author-block">Robert Sim,</span>
+            <span class="author-block">Saravan Rajmohan,</span>
+            <span class="author-block">Qingwei Lin,</span>
+            <span class="author-block">Dongmei Zhang</span>
+          </div>
+
+          <div class="is-size-5 publication-authors" style="margin-top: 0.6em;">
+            <span class="author-block">Microsoft Research &amp; Microsoft Corporation</span>
+          </div>
+          <div class="is-size-6 publication-authors" style="margin-top: 0.3em;">
+            <span class="author-block">
+              <sup>&#8225;</sup>Equal contribution&nbsp;&nbsp;
+              <sup>*</sup>Work done during an internship at Microsoft&nbsp;&nbsp;
+              <sup>&dagger;</sup>Corresponding author
+            </span>
+          </div>
+          <div class="is-size-6 publication-authors" style="margin-top: 0.45em;">
+            <span class="author-block">
+              Contact:
+              <a href="mailto:ymguan@mail.nankai.edu.cn">ymguan@mail.nankai.edu.cn</a>,
+              <a href="mailto:yuruiii2002@gmail.com">yuruiii2002@gmail.com</a>,
+              <a href="mailto:wlu@microsoft.com">wlu@microsoft.com</a>,
+              <a href="mailto:saravar@microsoft.com">saravar@microsoft.com</a>
+            </span>
+          </div>
+
+          <div class="publication-links" style="margin-top: 1.1em;">
+            <!-- arXiv -->
+            <span class="link-block">
+              <a href="https://arxiv.org/abs/2602.17365" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="ai ai-arxiv"></i></span>
+                <span>arXiv</span>
+              </a>
+            </span>
+            <!-- Paper PDF -->
+            <span class="link-block">
+              <a href="https://arxiv.org/pdf/2602.17365" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                <span>Paper</span>
+              </a>
+            </span>
+            <!-- GitHub Code -->
+            <span class="link-block">
+              <a href="https://github.com/microsoft/DKI_LLM/tree/main/CUWM" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fab fa-github"></i></span>
+                <span>Code</span>
+              </a>
+            </span>
+            <!-- Hugging Face Paper -->
+            <span class="link-block">
+              <a href="https://huggingface.co/papers/2602.17365" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><img class="hf-icon" src="static/images/huggingface.svg" alt="HF"/></span>
+                <span>HF Paper</span>
+              </a>
+            </span>
+            <!-- Model Weights & Dataset Placeholder -->
+            <!-- TODO: Replace href with final Hugging Face model & dataset collection URL -->
+            <span class="link-block">
+              <a href="https://github.com/microsoft/DKI_LLM/tree/main/CUWM#models-and-data" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><img class="hf-icon" src="static/images/huggingface.svg" alt="HF"/></span>
+                <span>Weights &amp; Data (TBD)</span>
+              </a>
+            </span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Architecture Overview -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <div class="figure-card">
+        <img src="static/images/cuwm_architecture.png" alt="CUWM Two-Stage Architecture Overview" style="width:100%; display:block; margin:auto;"/>
+      </div>
+      <h2 class="subtitle has-text-centered" style="margin-top: 1em;">
+        <strong>Overview of CUWM (Paper Fig. 2).</strong> Given the current desktop UI screenshot and a candidate action, <strong>Stage 1</strong> (<code>Qwen2.5-VL-7B-Instruct</code>, initialized with LoRA SFT and optionally refined with structure-aware GRPO) predicts a structured textual description of localized UI changes, and <strong>Stage 2</strong> (<code>Qwen-Image-Edit-2509</code>, DiT LoRA) synthesizes the resulting next-state UI screenshot.
+      </h2>
+    </div>
+  </div>
+</section>
+<!-- End Architecture Overview -->
+
+<!-- Abstract -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Agents operating in complex software environments benefit from reasoning about the consequences of their actions, as even a single incorrect user interface (UI) operation can derail long, artifact-preserving workflows. This challenge is particularly acute for computer-using scenarios, where real execution does not support counterfactual exploration, making large-scale trial-and-error learning and planning impractical despite the environment being fully digital and deterministic. We introduce the <strong>Computer-Using World Model (CUWM)</strong>, a world model for desktop software that predicts the next UI state given the current state and a candidate action. CUWM adopts a two-stage factorization of UI dynamics: it first predicts a textual description of agent-relevant state changes, and then realizes these changes visually to synthesize the next screenshot. CUWM is trained on offline UI transitions collected from agents interacting with real Microsoft Office applications, and further refined with a lightweight reinforcement learning stage that aligns textual transition predictions with the structural requirements of computer-using environments. We evaluate CUWM via offline test-time action search, where a frozen agent uses the world model to simulate and compare candidate actions before execution. Across a range of Office tasks, world-model-guided test-time scaling consistently improves decision quality and step-level agent task performance.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End Abstract -->
+
+<!-- Offline Test-Time Action Search -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <h2 class="title is-3 has-text-centered">Offline Test-Time Action Search</h2>
+      <div class="figure-card">
+        <img src="static/images/agent_action_selection.png" alt="World-Model-Guided Action Selection" style="width:96%; display:block; margin:auto;"/>
+      </div>
+      <h2 class="subtitle has-text-centered" style="margin-top: 1em;">
+        <strong>World-model-guided action selection in Excel (Paper Fig. 6).</strong> Rather than executing irreversible operations directly on live documents, a frozen VLM agent proposes top-5 candidate actions, uses CUWM to simulate each candidate&rsquo;s resulting UI state, and selects <em>&ldquo;Protect Workbook&rdquo;</em> after visually verifying that it reveals the password-encryption menu.
+      </h2>
+    </div>
+  </div>
+</section>
+<!-- End Action Search -->
+
+<!-- Main Results -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Main Results</h2>
+
+    <!-- Table 6: Downstream Agent Performance -->
+    <h3 class="title is-4" style="margin-top: 1.5em;">Downstream Agent Task Performance (Paper Table 6)</h3>
+    <p class="has-text-centered" style="margin-bottom: 0.6em;">
+      Step-level agent task performance (offline next-action matching accuracy, <strong>Overall Match &uarr;</strong>) across four frozen VLM agent backbones on 339 Office test transitions.
+    </p>
+    <div style="overflow-x: auto;">
+      <table class="results-table">
+        <thead>
+          <tr>
+            <th rowspan="2" style="text-align:left;">Agent Backbone</th>
+            <th rowspan="2">None</th>
+            <th rowspan="2">Text</th>
+            <th colspan="2">Qwen-Edit</th>
+            <th colspan="2">GPT-Image-1.5</th>
+            <th colspan="2">CUWM (Ours)</th>
+            <th rowspan="2">&Delta; vs. None</th>
+          </tr>
+          <tr>
+            <th>Image</th>
+            <th>Img+Txt</th>
+            <th>Image</th>
+            <th>Img+Txt</th>
+            <th>Image</th>
+            <th>Img+Txt</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Qwen3-VL-8B</strong></td>
+            <td>0.3895</td><td>0.4102</td>
+            <td>0.4051</td><td>0.4120</td>
+            <td>0.4137</td><td>0.4080</td>
+            <td class="ours-cell">0.4189</td><td>0.4137</td>
+            <td class="ours-cell">+2.94 pp</td>
+          </tr>
+          <tr>
+            <td><strong>GPT-4.1-mini</strong></td>
+            <td>0.4361</td><td>0.4279</td>
+            <td>0.4196</td><td>0.4286</td>
+            <td>0.4189</td><td>0.4127</td>
+            <td class="ours-cell">0.4418</td><td>0.4089</td>
+            <td class="ours-cell">+0.57 pp</td>
+          </tr>
+          <tr>
+            <td><strong>GPT-4o</strong></td>
+            <td>0.4558</td><td>0.4625</td>
+            <td>0.4506</td><td>0.4668</td>
+            <td>0.4514</td><td>0.4587</td>
+            <td class="ours-cell">0.4720</td><td>0.4624</td>
+            <td class="ours-cell">+1.62 pp</td>
+          </tr>
+          <tr>
+            <td><strong>Gemini-2.0-Flash</strong></td>
+            <td>0.3923</td><td>0.4008</td>
+            <td>0.4053</td><td>0.3728</td>
+            <td>0.4004</td><td>0.3821</td>
+            <td class="ours-cell">0.4073</td><td>0.3649</td>
+            <td class="ours-cell">+1.50 pp</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Tables 4 & 5: Visual State Realization -->
+    <h3 class="title is-4" style="margin-top: 2em;">Visual State Realization &amp; Text Perception (Paper Tables 4 &amp; 5)</h3>
+    <p class="has-text-centered" style="margin-bottom: 0.6em;">
+      Separating textual conditioning from visual DiT LoRA adaptation dramatically boosts perceptual fidelity and OCR-level Text Perception Score (TPS).
+    </p>
+    <div style="overflow-x: auto;">
+      <table class="results-table">
+        <thead>
+          <tr>
+            <th style="text-align:left;">Method</th>
+            <th>PSNR &uarr;</th>
+            <th>SSIM &uarr;</th>
+            <th>LPIPS &darr;</th>
+            <th>FID &darr;</th>
+            <th>TPS (Word) &uarr;</th>
+            <th>TPS (Excel) &uarr;</th>
+            <th>TPS (PPT) &uarr;</th>
+            <th>TPS (Overall) &uarr;</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Action-Only + Qwen-Edit</td>
+            <td>11.09</td><td>0.49</td><td>0.48</td><td>136.14</td>
+            <td>0.314</td><td>0.269</td><td>0.339</td><td>0.307</td>
+          </tr>
+          <tr>
+            <td>Base-Text + Qwen-Edit</td>
+            <td>12.45</td><td>0.53</td><td>0.39</td><td>32.21</td>
+            <td>0.621</td><td>0.614</td><td>0.542</td><td>0.597</td>
+          </tr>
+          <tr>
+            <td>SFT-Text + Qwen-Edit</td>
+            <td>12.86</td><td>0.54</td><td>0.39</td><td>34.59</td>
+            <td>0.591</td><td>0.655</td><td>0.455</td><td>0.574</td>
+          </tr>
+          <tr class="ours-best">
+            <td>CUWM (SFT-Text + Finetuned-Visual)</td>
+            <td>14.91</td><td>0.67</td><td>0.21</td><td>20.48</td>
+            <td>0.742</td><td>0.707</td><td>0.689</td><td>0.716</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Tables 2 & 3: Stage 1 Textual State Transition -->
+    <h3 class="title is-4" style="margin-top: 2em;">Stage 1 Textual Transition Quality &amp; GRPO Refinement (Paper Tables 2 &amp; 3)</h3>
+    <div style="overflow-x: auto;">
+      <table class="results-table">
+        <thead>
+          <tr>
+            <th style="text-align:left;">Stage 1 Model</th>
+            <th>LLM-as-a-Judge &uarr;</th>
+            <th>Action Consistency (GPT-4.1-mini) &uarr;</th>
+            <th>Action Consistency (Gemini-2.0-Flash) &uarr;</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Base (<code>Qwen2.5-VL-7B-Instruct</code>)</td>
+            <td>0.6027</td><td>0.4990</td><td>0.3860</td>
+          </tr>
+          <tr>
+            <td>Stage 1 SFT</td>
+            <td>0.6834</td><td>0.5450</td><td>0.4368</td>
+          </tr>
+          <tr class="ours-best">
+            <td>Stage 1 SFT + Structure-Aware GRPO</td>
+            <td>0.6883</td><td>0.5642</td><td>0.4732</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+<!-- End Main Results -->
+
+<!-- Training Dynamics & Qualitative Gallery -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <h2 class="title is-3 has-text-centered">Training Dynamics &amp; Qualitative Examples</h2>
+
+      <div class="columns is-centered" style="margin-top: 1em;">
+        <div class="column is-half">
+          <div class="figure-card">
+            <img src="static/images/text_perception_curve.png" alt="Text Perception Score Curve"/>
+          </div>
+          <p class="has-text-centered" style="margin-top: 0.6em;">
+            <strong>Text Perception Score (TPS &uarr;, Paper Fig. 3)</strong> steadily improves across Word, Excel, and PowerPoint over 24 epochs of Stage 2 adaptation.
+          </p>
+        </div>
+        <div class="column is-half">
+          <div class="figure-card">
+            <img src="static/images/lpips_fid_curve.png" alt="LPIPS and FID Curves"/>
+          </div>
+          <p class="has-text-centered" style="margin-top: 0.6em;">
+            <strong>Perceptual &amp; Distributional Fidelity (LPIPS &darr;, FID &darr;, Paper Fig. 4)</strong> improve consistently throughout Stage 2 DiT LoRA fine-tuning.
+          </p>
+        </div>
+      </div>
+
+      <h3 class="title is-4 has-text-centered" style="margin-top: 2em;">Predicted UI State Transitions (Paper Fig. 1)</h3>
+      <div class="figure-card">
+        <img src="static/images/teaser_transitions.png" alt="UI State Transitions Generated by CUWM" style="max-width:86%; display:block; margin:auto;"/>
+      </div>
+      <p class="has-text-centered" style="margin-top: 0.7em;">
+        CUWM synthesizes diverse desktop UI transitions across Excel (<em>Encrypt with Password</em> dialog), PowerPoint (<em>Images</em> ribbon menu), and Word (<em>Zoom In</em> viewport scaling).
+      </p>
+
+      <h3 class="title is-4 has-text-centered" style="margin-top: 2em;">Predictions vs. Ground Truth (Paper Fig. 5)</h3>
+      <div class="figure-card">
+        <img src="static/images/qualitative_comparison.png" alt="Qualitative Comparison vs Ground Truth" style="max-width:92%; display:block; margin:auto;"/>
+      </div>
+      <p class="has-text-centered" style="margin-top: 0.7em;">
+        Side-by-side comparison (<em>Current State</em> | <em>CUWM Prediction</em> | <em>Ground Truth</em>) showing faithful cell editing, dropdown expansion, and backstage view transitions.
+      </p>
+    </div>
+  </div>
+</section>
+<!-- End Gallery -->
+
+<!-- BibTeX -->
+<section class="section hero is-light" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@inproceedings{guan2027cuwm,
+  title     = {Computer-Using World Model},
+  author    = {Guan, Yiming and Yu, Rui and Zhang, John and Wang, Lu and Zhang, Chaoyun and Li, Liqun and Qiao, Bo and Qin, Si and Huang, He and Yang, Fangkai and Zhao, Pu and Wutschitz, Lukas and Kessler, Samuel and Inan, Huseyin A. and Sim, Robert and Rajmohan, Saravan and Lin, Qingwei and Zhang, Dongmei},
+  booktitle = {Proceedings of the 33rd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.1 (KDD 2027)},
+  year      = {2027},
+  address   = {San Jose, CA, USA},
+  publisher = {ACM},
+  doi       = {10.1145/3862868.3871221}
+}</code></pre>
+  </div>
+</section>
+<!-- End BibTeX -->
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> adopted from <a href="https://nerfies.github.io" target="_blank">Nerfies</a>.
+            Licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
