@@ -18,7 +18,7 @@ This repo hosts multiple open-source codes of the [Microsoft DKI LLM Group](http
 ### World Model
 
 > **[Computer-Using World Model](CUWM)**
-> Yiming Guan, Rui Yu, John Zhang, Lu Wang, Chaoyun Zhang, Liqun Li, Bo Qiao, Si Qin, He Huang, Fangkai Yang, Pu Zhao, Lukas Wutschitz, Samuel Kessler, Huseyin A. Inan, Robert Sim, Saravan Rajmohan, Qingwei Lin, Dongmei Zhang. KDD 2027, [arXiv 2026](https://arxiv.org/abs/2602.17365).
+> Yiming Guan, Rui Yu, John Zhang, Lu Wang, Chaoyun Zhang, Liqun Li, Bo Qiao, Si Qin, He Huang, Fangkai Yang, Pu Zhao, Lukas Wutschitz, Samuel Kessler, Huseyin A. Inan, Robert Sim, Saravan Rajmohan, Qingwei Lin, Dongmei Zhang. KDD 2027.
 
 ### Agent Harnesses
 
