@@ -6,7 +6,7 @@
 This repo hosts multiple open-source codes of the [Microsoft DKI LLM Group](https://www.microsoft.com/en-us/research/group/data-knowledge-intelligence/). You could find the corresponding code as below:
 
 ## News
-- November, 2026: our paper [Computer-Using World Model (CUWM)](CUWM) ([Project Page](https://microsoft.github.io/DKI_LLM/cuwm/cuwm_index.html)) was accepted by KDD 2027 (Research Track, Volume 1).
+- November, 2026: our paper [Computer-Using World Model](CUWM) was accepted by KDD 2027.
 - April, 2026: our paper [A Tale of Two Graphs: Separating Knowledge Exploration from Outline Structure for Open-Ended Deep Research](DualGraph) was accepted by ICML 2026.
 - April, 2026: our paper [RepoGenesis: Benchmarking End-to-End Microservice Generation from Readme to Repository](https://arxiv.org/abs/2601.13943) was accepted by ACL 2026 (Main) with a Top 15% of accepted papers.
 - January, 2026: our paper [RePrompt: Reasoning-Augmented Reprompting for Text-to-Image Generation via Reinforcement Learning](RePrompt) was accepted by ICLR 2026.
@@ -17,8 +17,8 @@ This repo hosts multiple open-source codes of the [Microsoft DKI LLM Group](http
 
 ### World Model
 
-> **[Computer-Using World Model (CUWM)](CUWM)** ([Project Page](https://microsoft.github.io/DKI_LLM/cuwm/cuwm_index.html) | [arXiv](https://arxiv.org/abs/2602.17365))
-> Yiming Guan, Rui Yu, John Zhang, Lu Wang, Chaoyun Zhang, Liqun Li, Bo Qiao, Si Qin, He Huang, Fangkai Yang, Pu Zhao, Lukas Wutschitz, Samuel Kessler, Huseyin A. Inan, Robert Sim, Saravan Rajmohan, Qingwei Lin, Dongmei Zhang. KDD 2027.
+> **[Computer-Using World Model](CUWM)**
+> Yiming Guan, Rui Yu, John Zhang, Lu Wang, Chaoyun Zhang, Liqun Li, Bo Qiao, Si Qin, He Huang, Fangkai Yang, Pu Zhao, Lukas Wutschitz, Samuel Kessler, Huseyin A. Inan, Robert Sim, Saravan Rajmohan, Qingwei Lin, Dongmei Zhang. KDD 2027, [arXiv 2026](https://arxiv.org/abs/2602.17365).
 
 ### Agent Harnesses
 
