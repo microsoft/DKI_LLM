@@ -1,0 +1,7 @@
+# Preserve workload bytes and executable script line endings across checkouts.
+* -text
+
+# Upstream project trees are task inputs, maintained at their recorded revisions.
+*/environment/workspace/pysad/** linguist-vendored
+*/environment/workspace/eucalypt/** linguist-vendored
+*/environment/workspace/ccc/** linguist-vendored

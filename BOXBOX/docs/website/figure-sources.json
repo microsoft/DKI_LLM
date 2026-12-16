@@ -1,0 +1,56 @@
+{
+  "sourceRepository": "BOXBOX-writeup",
+  "sourceRevision": "95abbbf85f5125859b5e9a10d12379d326764a04",
+  "conversion": "pdftocairo -svg input.pdf output.svg; no cropping or data changes",
+  "converterVersion": "pdftocairo version 24.02.0",
+  "figures": {
+    "perfrace-overview": {
+      "source": "figures/perfrace-overview.pdf",
+      "sourceSha256": "ce039c1f5f8dbf69d13e8dba2e81041e1197bf155ec3f8fdd7078743ed7c7ab6",
+      "asset": "figures/perfrace-overview.svg",
+      "assetSha256": "f0bc185d9720924bb1c7839423ddf81de93c0c5a75b91dcc855a6d8d15de42f9",
+      "width": 1026.95996,
+      "height": 567.12
+    },
+    "perfrace-composition": {
+      "source": "figures/perfrace-composition.pdf",
+      "sourceSha256": "1a1379f551d84288392b56f08028419f60c0d469c95bddec1e740f4488e081f2",
+      "asset": "figures/perfrace-composition.svg",
+      "assetSha256": "1f858298e80de48f0f44e5e756ae9a14b9c7052f361f406e179e867168f5338b",
+      "width": 513.6192,
+      "height": 226.044
+    },
+    "boxbox-mechanism": {
+      "source": "figures/boxbox-mechanism.pdf",
+      "sourceSha256": "c51eb1b37d5a96a06de66a15e333f0fa8284ece1dcad25d966f51ed1c23d908d",
+      "asset": "figures/boxbox-mechanism.svg",
+      "assetSha256": "dcd0e8f9a170eb9052df6c684aea88fc18401caabdd24f8c69b538a69180b044",
+      "width": 942.95996,
+      "height": 416.88
+    },
+    "boxbox-speedup-vs-time": {
+      "source": "figures/boxbox-speedup-vs-time.pdf",
+      "sourceSha256": "523f48a96937faa6630b557915465456c456d2f65eeee475decbb8dfec07b254",
+      "asset": "figures/boxbox-speedup-vs-time.svg",
+      "assetSha256": "2625b538d19150a8859d530f9d056aada4a1dfb1cdc7fd9b45abc6fdd6771331",
+      "width": 243.778577,
+      "height": 172.62
+    },
+    "boxbox-speedup-vs-cost": {
+      "source": "figures/boxbox-speedup-vs-cost.pdf",
+      "sourceSha256": "e2d203be5d91f2cb8961dd4c2b3d3c180e6c822bb6a1abf36dd68279136e7431",
+      "asset": "figures/boxbox-speedup-vs-cost.svg",
+      "assetSha256": "d99277454238dea98a63884ea6e2a56d6d78760affc3cec8391eecd2273d2616",
+      "width": 244.946562,
+      "height": 172.62
+    },
+    "boxbox-ccc-trajectory": {
+      "source": "figures/boxbox-ccc-trajectory.pdf",
+      "sourceSha256": "e1c69f57bb2d6faf23b37c092b6a5cb9a07b695eb19e36fba9ba460b9205999f",
+      "asset": "figures/boxbox-ccc-trajectory.svg",
+      "assetSha256": "145aef1ab952f46abc27efe904abe82d21de86bfd74f243111d0355bb4f6a83b",
+      "width": 545.091048,
+      "height": 228.115141
+    }
+  }
+}

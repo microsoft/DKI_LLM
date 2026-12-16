@@ -1,0 +1,62 @@
+# Render Kubernetes manifests for a real microservice application (Google
+# Online Boutique) deployed across many environments. For every
+# (environment, service) pair we emit a Deployment, a Service and a
+# ServiceAccount — the multi-environment GitOps expansion a platform team
+# runs to materialise its whole fleet to YAML before applying it.
+{ doc: "Expand a service inventory into per-environment Kubernetes manifests."
+  import: "d=inventory2.json" }
+
+prod?(env): env.stage = "prod"
+
+deployment(env, svc): {
+  apiVersion: "apps/v1"
+  kind: "Deployment"
+  metadata: {
+    name: svc.name
+    namespace: env.name
+    labels: { app: svc.name, region: env.region, stage: env.stage }
+  }
+  spec: {
+    replicas: prod?(env) then(3, 1)
+    selector: { matchLabels: { app: svc.name } }
+    template: {
+      metadata: { labels: { app: svc.name } }
+      spec: {
+        serviceAccountName: svc.name
+        containers: [{
+          name: svc.name
+          image: svc.image
+          ports: [{ containerPort: svc.port }]
+          resources: { requests: { cpu: svc.cpu, memory: svc.memory } }
+        }]
+      }
+    }
+  }
+}
+
+service(env, svc): {
+  apiVersion: "v1"
+  kind: "Service"
+  metadata: { name: svc.name, namespace: env.name }
+  spec: {
+    selector: { app: svc.name }
+    ports: [{ port: svc.port, targetPort: svc.port }]
+  }
+}
+
+account(env, svc): {
+  apiVersion: "v1"
+  kind: "ServiceAccount"
+  metadata: { name: svc.name, namespace: env.name }
+}
+
+svc-manifests(env, svc): [
+  [sym("{env.name}/{svc.name}/deployment"), deployment(env, svc)],
+  [sym("{env.name}/{svc.name}/service"),    service(env, svc)],
+  [sym("{env.name}/{svc.name}/account"),    account(env, svc)]
+]
+
+env-manifests(env): d.services mapcat(svc-manifests(env))
+
+` { target: :main }
+main: d.environments mapcat(env-manifests) block

@@ -1,0 +1,15 @@
+Eucalypt configuration rendering example
+========================================
+
+Source: https://github.com/curvelogic/eucalypt
+Revision: 2380a95f72ede6484d51d8faf6e6fed4e82ee37d
+Copyright (c) 2018-2026 Curve Logic
+License: MIT OR Apache-2.0
+
+The source license declaration and both license texts are included at:
+environment/workspace/eucalypt/LICENSE
+environment/workspace/eucalypt/LICENSE-MIT
+environment/workspace/eucalypt/LICENSE-APACHE
+
+The accompanying notice, license texts, and their source references are in
+licenses/eucalypt/.

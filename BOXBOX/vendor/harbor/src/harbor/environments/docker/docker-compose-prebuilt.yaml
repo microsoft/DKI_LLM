@@ -1,0 +1,4 @@
+services:
+  main:
+    image: ${PREBUILT_IMAGE_NAME}
+    command: [ "sleep", "infinity" ]

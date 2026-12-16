@@ -1,0 +1,16 @@
+PySAD streaming anomaly detection example
+=======================================
+
+PySAD source: https://github.com/selimfirat/pysad
+Revision: f4a3cca86c67c55596db800c30784fd30cf923d2
+License: BSD-3-Clause
+Source license: environment/workspace/pysad/LICENSE
+Accompanying notice and license: licenses/pysad/
+
+Numenta Anomaly Benchmark (NAB) time-series inputs:
+https://github.com/numenta/NAB
+Revision: ea702d75cc2258d9d7dd35ca8e5e2539d71f3140
+License: MIT
+Input license: environment/workspace/workload/NAB-LICENSE.txt
+Accompanying notice and license: licenses/nab-realknowncause-time-series/
+These terms also cover the verifier-owned NAB input copies under tests/.
