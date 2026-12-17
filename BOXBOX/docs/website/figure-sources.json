@@ -1,30 +1,30 @@
 {
   "sourceRepository": "BOXBOX-writeup",
-  "sourceRevision": "95abbbf85f5125859b5e9a10d12379d326764a04",
+  "sourceRevision": "f0d8393364113775ba4025b1c1f86d54d574fbfc",
   "conversion": "pdftocairo -svg input.pdf output.svg; no cropping or data changes",
   "converterVersion": "pdftocairo version 24.02.0",
   "figures": {
     "perfrace-overview": {
       "source": "figures/perfrace-overview.pdf",
-      "sourceSha256": "ce039c1f5f8dbf69d13e8dba2e81041e1197bf155ec3f8fdd7078743ed7c7ab6",
+      "sourceSha256": "6762748ac6143c60759c084ea4394db46d31ff87b83d52f5f2e63016b5d02dd8",
       "asset": "figures/perfrace-overview.svg",
-      "assetSha256": "f0bc185d9720924bb1c7839423ddf81de93c0c5a75b91dcc855a6d8d15de42f9",
+      "assetSha256": "8c4b39a742ec16bf9a39ee574bd5fb1b09ab021ed3a385d220729e4c2f3f29ef",
       "width": 1026.95996,
       "height": 567.12
     },
     "perfrace-composition": {
       "source": "figures/perfrace-composition.pdf",
-      "sourceSha256": "1a1379f551d84288392b56f08028419f60c0d469c95bddec1e740f4488e081f2",
+      "sourceSha256": "259eedd722c0ad9b57cbf095b90f0ac43ff9d631823d9c0a8b7c6ea963188f03",
       "asset": "figures/perfrace-composition.svg",
-      "assetSha256": "1f858298e80de48f0f44e5e756ae9a14b9c7052f361f406e179e867168f5338b",
-      "width": 513.6192,
-      "height": 226.044
+      "assetSha256": "5e560b07e8c2b0b649727fcb90ecde486df74ac58f6df9d383896dacc6ada4b8",
+      "width": 859.91998,
+      "height": 474.0
     },
     "boxbox-mechanism": {
       "source": "figures/boxbox-mechanism.pdf",
-      "sourceSha256": "c51eb1b37d5a96a06de66a15e333f0fa8284ece1dcad25d966f51ed1c23d908d",
+      "sourceSha256": "75eddfba66d161818f03fa6f07f3e364d8cf81d7baa56a8e87cdb50791ee10b5",
       "asset": "figures/boxbox-mechanism.svg",
-      "assetSha256": "dcd0e8f9a170eb9052df6c684aea88fc18401caabdd24f8c69b538a69180b044",
+      "assetSha256": "4f63eef5028f2eabb0a987472ead43f276beed4fc3963efcc73910a1cebd88cf",
       "width": 942.95996,
       "height": 416.88
     },
@@ -44,12 +44,44 @@
       "width": 244.946562,
       "height": 172.62
     },
+    "boxbox-review-analysis-frequency": {
+      "source": "figures/boxbox-review-analysis-frequency.pdf",
+      "sourceSha256": "e3cf2d8e9a4cbc2640521bb04d983d4bc4080d041c0ec9e0370f27714fa1a4c6",
+      "asset": "figures/boxbox-review-analysis-frequency.svg",
+      "assetSha256": "ec4a44b653954910674196bcfa9ecd5888739af4949e22bf4be39889d604fbbc",
+      "width": 214.887393,
+      "height": 162.485891
+    },
+    "boxbox-review-analysis-budget": {
+      "source": "figures/boxbox-review-analysis-budget.pdf",
+      "sourceSha256": "b6ff2e418be1b809ad69a689e54ce33a9665efe06b7b2e5ea7c6d39c7dc9fdee",
+      "asset": "figures/boxbox-review-analysis-budget.svg",
+      "assetSha256": "caeb414740ad5efe286a5a3a20bd87113713d1ec00d628f97a751bfe4b1ab667",
+      "width": 205.66488,
+      "height": 162.485891
+    },
+    "boxbox-review-analysis-modifications": {
+      "source": "figures/boxbox-review-analysis-modifications.pdf",
+      "sourceSha256": "fff92f5a98551494698db928193202dec876380fdfe21adbdf3dc9deebc53e33",
+      "asset": "figures/boxbox-review-analysis-modifications.svg",
+      "assetSha256": "83a93e5903ef30b833a160aedebe8df8b67b0780e21f7e7346c177aa66abc34b",
+      "width": 285.800289,
+      "height": 162.485891
+    },
     "boxbox-ccc-trajectory": {
       "source": "figures/boxbox-ccc-trajectory.pdf",
       "sourceSha256": "e1c69f57bb2d6faf23b37c092b6a5cb9a07b695eb19e36fba9ba460b9205999f",
       "asset": "figures/boxbox-ccc-trajectory.svg",
       "assetSha256": "145aef1ab952f46abc27efe904abe82d21de86bfd74f243111d0355bb4f6a83b",
       "width": 545.091048,
+      "height": 228.115141
+    },
+    "boxbox-fluidsynth-trajectory": {
+      "source": "figures/boxbox-fluidsynth-trajectory.pdf",
+      "sourceSha256": "609ae481009b0d077ee84253bd28b14a46f9b2861d942c92833399f72e285e0a",
+      "asset": "figures/boxbox-fluidsynth-trajectory.svg",
+      "assetSha256": "829d3a576605693a91b9ced3e7e9e23bf2cdabb3ba156f700c0b0130c049a767",
+      "width": 545.153548,
       "height": 228.115141
     }
   }

@@ -15,7 +15,21 @@
 @font-face {
   font-family: "Source Sans 3";
   src: url("fonts/SourceSans3-Variable-subset.woff2") format("woff2");
-  font-weight: 200 900;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("fonts/SourceSans3-Semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("fonts/SourceSans3-Bold.woff2") format("woff2");
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -78,6 +92,9 @@ figcaption strong { color: var(--text); }
 .figure-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 2rem 0 .75rem; }
 .figure-pair .paper-figure { margin: 0; }
 .figure-pair figcaption { font-size: 15px; }
+.analysis-figures { display: grid; grid-template-columns: 1.04fr 1fr 1.39fr; gap: 1rem; margin: 2rem 0; }
+.analysis-figures .paper-figure { margin: 0; }
+.analysis-figures figcaption { font-size: 15px; }
 .figure-note, .table-note { font-size: 15px; color: var(--muted); line-height: 1.5; }
 .figure-note { text-align: center; margin-bottom: 1.5rem; }
 .table-wrap { overflow-x: auto; margin: 1.5rem 0 .75rem; }
@@ -85,6 +102,8 @@ figcaption strong { color: var(--text); }
 .results-table caption { text-align: left; font-size: 15px; color: var(--muted); margin-bottom: .75rem; }
 .results-table th, .results-table td { text-align: right; padding: .6rem .75rem; white-space: nowrap; }
 .results-table th:first-child { text-align: left; }
+.results-table .method-name { text-align: left; }
+.results-table strong { font-weight: 700; }
 .results-table thead th { font-family: var(--serif); font-weight: 600; border-bottom: 2px solid var(--text); background: #f8f8f8; }
 .results-table tbody th { font-weight: 400; }
 .results-table tbody tr { border-bottom: 1px solid var(--line); }
@@ -118,6 +137,7 @@ figcaption strong { color: var(--text); }
   .resource-icon { width: 16px; height: 16px; }
   .prose p { text-align: left; }
   .figure-pair { grid-template-columns: 1fr; gap: 1.5rem; }
+  .analysis-figures { grid-template-columns: 1fr; gap: 1.5rem; }
   .results-table th, .results-table td { padding: .5rem; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

@@ -31,9 +31,22 @@ The check validates internal anchors, relative assets, image alternative text,
 and figure checksums. Also inspect desktop and mobile layouts and test the Copy
 button in a browser after changing presentation or interaction code.
 
-Publish `index.html`, `styles.css`, `site.js`, `favicon.svg`, `figures/`, and
-`fonts/` to a static host. Asset paths are relative, supporting both root and
-project-path hosting. GitHub Pages deployments should include an empty
-`.nojekyll` file.
+## GitHub Pages
 
-The project website is available at <https://aka.ms/boxbox>.
+The website is hosted at <https://microsoft.github.io/DKI_LLM/boxbox/> in
+[microsoft/DKI_LLM](https://github.com/microsoft/DKI_LLM). GitHub Pages serves
+the `docs/` directory of that repository's `main` branch.
+
+Website updates enter the BOXBOX `release/public` branch before being
+synchronized into `DKI_LLM/BOXBOX/docs/website/`. This directory is the public
+source, including the figure manifest and site checker.
+
+After validation, copy `index.html`, `styles.css`, `site.js`, `favicon.svg`,
+`figures/`, and `fonts/` to `DKI_LLM/docs/boxbox/`, and include an empty
+`.nojekyll` file there. Do not deploy this README, the figure manifest, or
+`scripts/`. Keep the source and deployed files identical in the same commit.
+Preserve `DKI_LLM/docs/.nojekyll` and all other project directories.
+
+Pushing to `main` rebuilds the Pages site. Asset paths are relative, supporting
+the `/DKI_LLM/boxbox/` project path without a build step. Check the deployed
+page and its images, fonts, navigation, and Copy button after publication.

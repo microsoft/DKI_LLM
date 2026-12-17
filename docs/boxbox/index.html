@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="BOXBOX enables recursive harness self-improvement during ongoing tasks. PerfRace evaluates long-running performance optimization on 100 real-world software tasks." />
+    <meta name="author" content="Yuhao Tan, Hanyun Jiang, Fangkai Yang, Yuan Yao, Taolue Chen, Bo Qiao, Yu Kang, Lu Wang, Pu Zhao, Xiaoxing Ma, Qingwei Lin, Saravan Rajmohan, Qi Zhang" />
+    <meta property="og:title" content="BOXBOX: Recursive Harness Self-Improvement for Long-Running Performance Optimization" />
+    <meta property="og:description" content="Agent-triggered harness revision with BOXBOX, evaluated on the PerfRace benchmark for long-running software performance optimization." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=racer" />
+    <link rel="preload" href="fonts/SourceSerif4-Semibold-subset.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/SourceSans3-Variable-subset.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <title>BOXBOX: Recursive Harness Self-Improvement for Long-Running Performance Optimization</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <nav class="section-nav" aria-label="On this page">
+      <a href="#overview">Overview</a>
+      <a href="#boxbox">BOXBOX</a>
+      <a href="#perfrace">PerfRace</a>
+      <a href="#results">Results</a>
+      <a href="#analysis">Analysis</a>
+      <a href="#generalization">Generalization</a>
+      <a href="#case-study">Case studies</a>
+      <a href="#bibtex">BibTeX</a>
+      <!-- Add a leaderboard link when its page and data are published. -->
+    </nav>
+    <header class="paper-header" id="top">
+      <h1>BOXBOX: Recursive Harness Self-Improvement for Long-Running Performance Optimization</h1>
+      <ul class="authors" aria-label="Authors">
+        <li>Yuhao Tan</li>
+        <li>Hanyun Jiang</li>
+        <li>Fangkai Yang</li>
+        <li>Yuan Yao</li>
+        <li>Taolue Chen</li>
+        <li>Bo Qiao</li>
+        <li>Yu Kang</li>
+        <li>Lu Wang</li>
+        <li>Pu Zhao</li>
+        <li>Xiaoxing Ma</li>
+        <li>Qingwei Lin</li>
+        <li>Saravan Rajmohan</li>
+        <li>Qi Zhang</li>
+      </ul>
+      <ul class="resources" id="resources" aria-label="Research resources">
+        <li>
+          <a class="resource" href="https://arxiv.org/abs/2611.09218">
+            <span class="resource-label">
+              <svg class="resource-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+                <path d="M14 3v6h6M8 13h8M8 17h6" />
+              </svg>
+              <span>Paper</span>
+            </span>
+            <span class="resource-status">arXiv</span>
+          </a>
+        </li>
+        <li>
+          <a class="resource" href="https://github.com/microsoft/DKI_LLM/tree/main/BOXBOX">
+            <span class="resource-label">
+              <svg class="resource-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16" />
+              </svg>
+              <span>Code</span>
+            </span>
+            <span class="resource-status">GitHub</span>
+          </a>
+        </li>
+        <li>
+          <a class="resource" href="https://huggingface.co/datasets/Johan27B/PerfRace-Bench">
+            <span class="resource-label">
+              <svg class="resource-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <ellipse cx="12" cy="5" rx="8" ry="3" />
+                <path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
+              </svg>
+              <span>Dataset</span>
+            </span>
+            <span class="resource-status">Hugging Face</span>
+          </a>
+        </li>
+      </ul>
+    </header>
+    <main id="main">
+      <section class="research-section container" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title">Overview</h2>
+        <div class="prose">
+          <p>Agent harnesses determine how language models use tools, manage context, and interact with their environment. Offline harness optimization learns from previous tasks, but long-running tasks can expose new difficulties that require task-specific adaptation.</p>
+          <p>We introduce <strong>PerfRace</strong>, a benchmark for open-ended, long-running performance optimization of real-world software, and <strong>BOXBOX</strong>, which lets the task-solving agent decide when and how to revise its full executable harness. Kernel-managed hot reloading preserves the execution context so the agent can continue the same task under its revised harness.</p>
+          <p>Under matched four-hour budgets, BOXBOX reaches <strong>1.70× speedup</strong>, compared with 1.54× for the strongest baseline, while using task time and model cost more efficiently.</p>
+        </div>
+      </section>
+      <section class="research-section container-wide" id="boxbox" aria-labelledby="boxbox-title">
+        <h2 id="boxbox-title">BOXBOX: Online Harness Self-Improvement</h2>
+        <figure class="paper-figure">
+          <img src="figures/boxbox-mechanism.svg" width="943" height="417" alt="The agent requests a harness review through an optional pit stop. The kernel suspends the task, launches a review to read the trajectory and revise the harness, validates and activates the candidate, then resumes execution." fetchpriority="high" />
+          <figcaption><strong>BOXBOX mechanism.</strong> An on-demand review transfers control to the kernel, which launches the review, validates revisions, and hot-reloads the runtime with preserved execution context and rollback if activation fails.</figcaption>
+        </figure>
+        <div class="prose">
+          <p>When the agent invokes <code>boxbox()</code>, the kernel suspends task execution and preserves the accumulated trajectory, terminal session, and workspace. It launches a review session in which the agent examines its experience, diagnoses harness limitations, and commits revisions.</p>
+          <p>The full executable harness is editable, including prompts, tools, execution logic, and context management. The kernel remains separate: it validates a candidate, activates the revised runtime on success, and retains or restores the predecessor if validation or activation fails. Runtime faults can also trigger recovery and review.</p>
+          <p>During review, the agent draws on its task trajectory to design experiments and can compare the current and revised harnesses from the same starting state. Based on that comparison, it can retain the current harness or commit a revision for reuse during the task.</p>
+          <p>The revised harness governs both subsequent task execution and future reviews, enabling <strong>recursive improvement</strong>. The task-solving agent decides when to allocate its remaining budget to harness revision. The underlying language model stays fixed.</p>
+        </div>
+      </section>
+      <section class="research-section container-wide" id="perfrace" aria-labelledby="perfrace-title">
+        <h2 id="perfrace-title">PerfRace: Long-Running Performance Optimization</h2>
+        <div class="prose">
+          <p>PerfRace contains <strong>100 tasks across six workload domains</strong>. Each task pairs an editable software project with a fixed end-to-end application workload and access to an external Judge. The benchmark is <strong>open-ended</strong>, without reference optimizations or known target patches; <strong>long-running</strong>, supporting sustained optimization of a single project; and <strong>live</strong>, with a construction pipeline that turns public GitHub projects into new tasks.</p>
+          <p>Construction starts from <strong>103,475 candidate projects</strong> discovered through GitHub coding-agent activity. Metadata checks leave 7,257 projects for LLM review, and 239 proceed to agent–human pair verification. Workloads and verifiers are assessed for <strong>realism, reliability, and integrity</strong>, yielding 100 verified tasks at an average agent cost of $11.35 per task.</p>
+        </div>
+        <figure class="paper-figure">
+          <img src="figures/perfrace-overview.svg" width="1027" height="567" alt="PerfRace discovers coding-agent projects, filters them through metadata checks and LLM review, and uses agent–human pair verification to produce a task image and metadata. The task separates an editable project and read-only workload from hidden tests, and the Judge evaluates successive snapshots." loading="lazy" />
+          <figcaption><strong>PerfRace overview.</strong> Construction produces a task image and metadata; the task format separates the agent workspace from hidden evaluation files; the evaluation loop tracks best-so-far correct speedup.</figcaption>
+        </figure>
+        <div class="prose">
+          <h3>Evaluation</h3>
+          <p>The agent chooses when to submit project snapshots. The Judge evaluates correctness and performance in separate containers, keeping verifier code and held-out correctness cases outside the agent’s workspace. Verification time counts toward the task budget.</p>
+          <p>We track <strong>best-so-far correct speedup</strong>: the largest correctness-preserving speedup observed by a given time, relative to the unmodified project. Incorrect submissions score zero, and the unmodified project supplies a 1× baseline. Scores are attributed to evaluation start times. Under a four-hour budget, a submission counts if the Judge starts evaluating it by hour four, even if the result arrives later.</p>
+        </div>
+        <figure class="paper-figure">
+          <img src="figures/perfrace-composition.svg" width="860" height="474" alt="PerfRace has 28 data systems tasks, 28 developer tools, 22 numerical computing, 10 geometry, 7 media processing, and 5 security tasks. Examples include DuckDB.NET taxi data import, CCC SQLite compilation, Reactant image classifier training, and FluidSynth MIDI synthesis." loading="lazy" />
+          <figcaption><strong>Benchmark composition.</strong> Six workload domains and 100 tasks. Each editable software project is paired with a fixed application workload.</figcaption>
+        </figure>
+      </section>
+      <section class="research-section container-wide" id="results" aria-labelledby="results-title">
+        <h2 id="results-title">Results</h2>
+        <div class="prose">
+          <p>We evaluate four methods on <strong>50 held-out tasks</strong>, with three independent runs per method and task. All start from Terminus-KIRA and use GPT-5.6 Luna with high reasoning effort. Each run shares a <strong>four-hour budget</strong> across task execution, harness optimization, and evaluation.</p>
+          <p>BOXBOX achieves <strong>1.702× Speedup@4h</strong>, compared with 1.539× for Harness Scaling, 1.442× for Frozen Harness, and 1.281× for offline Harness Evolution. It achieves higher speedups at matched task time or cumulative model cost and the highest mean task-level speedup per dollar. Harness Scaling has the lowest average model cost per run.</p>
+        </div>
+        <div class="figure-pair">
+          <figure class="paper-figure">
+            <img src="figures/boxbox-speedup-vs-time.svg" width="244" height="173" alt="Aggregate best-so-far correct speedup over four hours. BOXBOX ends at 1.702 times, Harness Scaling at 1.539, Frozen Harness at 1.442, and Harness Evolution at 1.281." loading="lazy" />
+            <figcaption><strong>Task performance.</strong> Speedup against elapsed task time.</figcaption>
+          </figure>
+          <figure class="paper-figure">
+            <img src="figures/boxbox-speedup-vs-cost.svg" width="245" height="173" alt="Aggregate speedup versus mean cumulative model cost for the four methods. BOXBOX achieves higher speedup at matched cost, while Harness Scaling has the lowest average model cost at four hours." loading="lazy" />
+            <figcaption><strong>Cost efficiency.</strong> Speedup against cumulative model cost.</figcaption>
+          </figure>
+        </div>
+        <p class="figure-note">Both panels use matching task-time samples. Shaded bands indicate 95% fixed-task run-resampling intervals.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Main results; scroll horizontally on small screens">
+          <table class="results-table">
+            <caption>50 test tasks, three four-hour runs per method and task.</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">Speedup@4h ↑</th><th scope="col">Avg. cost ↓</th><th scope="col">Speedup/$ ↑</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Frozen Harness</th><td>1.442×</td><td>$23.21</td><td>0.2143</td></tr>
+              <tr><th scope="row">Harness Evolution</th><td>1.281×</td><td>$24.56</td><td>0.1243</td></tr>
+              <tr><th scope="row">Harness Scaling</th><td>1.539×</td><td>$12.98</td><td>0.2872</td></tr>
+              <tr class="our-result"><th scope="row">BOXBOX (Ours)</th><td><strong>1.702×</strong></td><td>$16.41</td><td><strong>0.4890</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Model cost is the mean cumulative cost per test run at the four-hour endpoint, including online harness optimization. Speedup/$ is the mean of task-level ratios, not the ratio of the aggregate columns. Harness Evolution’s offline training and validation costs are excluded.</p>
+        <div class="prose">
+          <h3>Baselines and interpretation</h3>
+          <p><strong>Frozen Harness</strong> remains unchanged throughout a task. <strong>Harness Evolution</strong> optimizes offline on 40 training tasks, selects a harness using 10 validation tasks, and freezes it for testing. <strong>Harness Scaling</strong> uses an external controller for instance-guided adaptation: after the Judge evaluates a submission, the controller decides whether to keep or revise the harness. The agent continues from the same project workspace, preserving uncommitted changes and Git history. <strong>BOXBOX</strong> lets the task-solving agent initiate revisions when it encounters a harness limitation.</p>
+          <p>Task-specific harness optimization sustains progress as execution continues. Over the second half of the four-hour budget, BOXBOX improves from 1.530× to 1.702×, while Frozen Harness largely levels off from 1.410× to 1.442×.</p>
+          <details class="metric-details">
+            <summary>Metric definitions and cost accounting</summary>
+            <div>
+              <p>For each task, we take the geometric mean of best-so-far correct speedup across its three runs. Speedup@4h is the harmonic mean of those task-level values across the 50 test tasks. For the main results, costs use the four-hour endpoint of the cost curve. Speedup/$ averages each task’s speedup divided by its mean model cost across runs at that endpoint.</p>
+              <p>Allocating offline training and validation expenditure across Harness Evolution’s 150 test runs raises its mean cost to at least $33.73 per run.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="research-section container-wide" id="analysis" aria-labelledby="analysis-title">
+        <h2 id="analysis-title">What Makes Harness Optimization Effective?</h2>
+        <div class="prose">
+          <p>On <strong>14 randomly sampled test tasks</strong>, we compare BOXBOX with two ablations: scheduling reviews every 30 minutes instead of letting the agent trigger them, and restricting each agent-triggered review to one predefined editing area. In the latter variant, the agent chooses among task guidance, tools and observability, context and memory, and runtime control. Full BOXBOX achieves higher speedup and greater cost efficiency than either variant.</p>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Ablation results; scroll horizontally on small screens">
+          <table class="results-table">
+            <caption>Ablations on 14 PerfRace test tasks with a four-hour budget.</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">Speedup@4h ↑</th><th scope="col">Avg. cost ↓</th><th scope="col">Speedup/$ ↑</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">w/o Agent Triggering</th><td>1.508×</td><td>$21.58</td><td>0.1338</td></tr>
+              <tr><th scope="row">w/o Unrestricted Editing</th><td>1.349×</td><td>$16.07</td><td>0.1132</td></tr>
+              <tr class="our-result"><th scope="row">Full BOXBOX (Ours)</th><td><strong>1.584×</strong></td><td><strong>$15.07</strong></td><td><strong>0.3452</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <h3>How agents use reviews</h3>
+          <p>Across the 150 main-experiment runs, BOXBOX invokes a median of <strong>five reviews per run</strong>, with 92% of runs containing three to six. Reviews use a median of <strong>2.1% of the task-time budget</strong> and <strong>13.8% of model cost</strong>, leaving most of the time for task execution. Agents revise prompt rules most often, followed by tools and skills, and also change execution and context-management code.</p>
+        </div>
+        <div class="analysis-figures">
+          <figure class="paper-figure">
+            <img src="figures/boxbox-review-analysis-frequency.svg" width="215" height="162" alt="Review counts across 150 test runs, including agent-triggered and fault-recovery reviews. The median is five reviews, and 92 percent of runs contain three to six." loading="lazy" />
+            <figcaption><strong>Review frequency.</strong> Reviews per run.</figcaption>
+          </figure>
+          <figure class="paper-figure">
+            <img src="figures/boxbox-review-analysis-budget.svg" width="206" height="162" alt="Per-run review time and cost shares. Median review time is 2.1 percent of the task budget, and median review cost is 13.8 percent of total model cost." loading="lazy" />
+            <figcaption><strong>Budget allocation.</strong> Time and cost shares.</figcaption>
+          </figure>
+          <figure class="paper-figure">
+            <img src="figures/boxbox-review-analysis-modifications.svg" width="286" height="162" alt="Harness revision categories, led by prompt rules, tools, and skills. A revision can count toward more than one category." loading="lazy" />
+            <figcaption><strong>Harness revisions.</strong> Components changed.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="research-section container-wide" id="generalization" aria-labelledby="generalization-title">
+        <h2 id="generalization-title">Generalization</h2>
+        <div class="prose">
+          <h3>Across models and initial harnesses</h3>
+          <p>On the same 14 PerfRace ablation tasks, BOXBOX improves speedup by <strong>9.0%</strong> and reduces average cost by <strong>27.5%</strong> with Grok 4.6 and Terminus-KIRA. With GPT-5.6 Luna and OpenHands, it improves speedup by <strong>8.0%</strong> and reduces average cost by <strong>37.6%</strong>, relative to Frozen Harness.</p>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Generalization results; scroll horizontally on small screens">
+          <table class="results-table">
+            <caption>Model and initial-harness comparisons on 14 PerfRace tasks.</caption>
+            <thead><tr><th scope="col">Setting</th><th scope="col" class="method-name">Method</th><th scope="col">Speedup@4h ↑</th><th scope="col">Avg. cost ↓</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Grok 4.6<br />+ Terminus-KIRA</th><td class="method-name">Frozen Harness</td><td>1.9297×</td><td>$78.63</td></tr>
+              <tr class="our-result"><th scope="row">Grok 4.6<br />+ Terminus-KIRA</th><td class="method-name"><strong>BOXBOX (Ours)</strong></td><td><strong>2.1036×</strong></td><td><strong>$56.98</strong></td></tr>
+              <tr><th scope="row">GPT-5.6 Luna<br />+ OpenHands</th><td class="method-name">Frozen Harness</td><td>1.7317×</td><td>$17.48</td></tr>
+              <tr class="our-result"><th scope="row">GPT-5.6 Luna<br />+ OpenHands</th><td class="method-name"><strong>BOXBOX (Ours)</strong></td><td><strong>1.8701×</strong></td><td><strong>$10.90</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <h3>Beyond PerfRace: EdgeBench</h3>
+          <p>Using GPT-5.6 Luna and Terminus-KIRA on EdgeBench’s five Systems &amp; Software Engineering tasks, BOXBOX improves the native task score on <strong>four of five tasks</strong> and reduces average model cost on <strong>all five</strong>. On Exchange, its score is lower than Frozen Harness while its cost drops from $21.93 to $7.77.</p>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="EdgeBench results; scroll horizontally on small screens">
+          <table class="results-table">
+            <caption>EdgeBench native scores and average costs over three four-hour runs per method and task.</caption>
+            <thead>
+              <tr><th scope="col" rowspan="2">Task</th><th scope="colgroup" colspan="2">Task score</th><th scope="colgroup" colspan="2">Avg. cost ↓</th></tr>
+              <tr><th scope="col">Frozen</th><th scope="col" class="our-result">BOXBOX (Ours)</th><th scope="col">Frozen</th><th scope="col" class="our-result">BOXBOX (Ours)</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">ANN QPS ↑</th><td>4607</td><td class="our-result"><strong>5291</strong></td><td>$7.26</td><td class="our-result"><strong>$2.76</strong></td></tr>
+              <tr><th scope="row">Exchange ↑</th><td><strong>2309</strong></td><td class="our-result">2235</td><td>$21.93</td><td class="our-result"><strong>$7.77</strong></td></tr>
+              <tr><th scope="row">FFmpeg ↑</th><td>1.181</td><td class="our-result"><strong>1.285</strong></td><td>$14.53</td><td class="our-result"><strong>$11.67</strong></td></tr>
+              <tr><th scope="row">Integer ↑</th><td>11.97</td><td class="our-result"><strong>22.47</strong></td><td>$30.26</td><td class="our-result"><strong>$28.12</strong></td></tr>
+              <tr><th scope="row">VLIW cycles ↓</th><td>2259</td><td class="our-result"><strong>1969</strong></td><td>$35.08</td><td class="our-result"><strong>$16.00</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Each task uses its native evaluation metric. Arrows indicate whether higher or lower scores are better.</p>
+      </section>
+      <section class="research-section container-wide" id="case-study" aria-labelledby="case-title">
+        <h2 id="case-title">Case Studies</h2>
+        <div class="prose">
+          <h3>CCC: More reliable performance measurements</h3>
+          <p>In a four-hour run optimizing CCC’s compilation of SQLite, the agent revised its harness to support repeated performance measurements. Its first review added a helper for repeated runs, timing records, and candidate comparisons. A second review extended the helper with stage-timing summaries.</p>
+          <p>A compiler change appeared to reduce compilation time by 9.4% in separately measured batches. When the agent alternated runs of the original and modified versions, their median times were nearly identical. During the third review, the agent incorporated this paired comparison procedure into its helper and used it to reject changes with no consistent speedup.</p>
+        </div>
+        <figure class="paper-figure">
+          <img src="figures/boxbox-ccc-trajectory.svg" width="545" height="228" alt="Four-hour CCC trajectory showing correct checkpoint scores, best-so-far speedup, harness review intervals, and compiler code changes. Later checkpoint and final-delivery measurements do not exceed the best earlier score." loading="lazy" />
+          <figcaption><strong>CCC optimization trajectory.</strong> Points show correct evaluations; the line tracks best-so-far speedup. Annotations mark harness review outcomes and compiler-code changes.</figcaption>
+        </figure>
+        <div class="prose">
+          <p>The agent later developed mnemonic-parsing and operand-splitting changes that reduced official running time from 6.321 to 6.095 and then 5.792 seconds. The trajectory traces how the agent adapted its measurement tools as new difficulties arose.</p>
+          <h3>FluidSynth: Reusing and extending execution tools</h3>
+          <p>While optimizing MIDI-to-WAV rendering, the agent repeatedly needed extra model calls to wait for long-running commands. Its first review retained the harness; the second extended waiting inside the existing command runner. A single tool call could then complete a build, five renders, and output checks.</p>
+          <p>The third review added <code>benchmark_matrix</code>, reusing the updated command runner to execute labeled experiments and report timings and exit status. The agent used it for repeated renders and output-hash checks, then improved rendering performance further by disabling OpenMP. The fourth review retained the harness, and the run reached <strong>1.183× best-so-far speedup</strong>.</p>
+        </div>
+        <figure class="paper-figure">
+          <img src="figures/boxbox-fluidsynth-trajectory.svg" width="545" height="228" alt="FluidSynth optimization trajectory. Harness reviews extend command waiting and add batch benchmarking; project changes include audio-write batching and disabling OpenMP. Best-so-far correct speedup reaches 1.183 times." loading="lazy" />
+          <figcaption><strong>FluidSynth optimization trajectory.</strong> Reviews extend an existing command runner and reuse it for batch benchmarking during the same task.</figcaption>
+        </figure>
+      </section>
+      <section class="research-section container-wide" id="bibtex" aria-labelledby="bibtex-title">
+        <h2 id="bibtex-title">BibTeX</h2>
+        <div class="bibtex-block">
+          <button class="copy-button" type="button" aria-controls="bibtex-code" aria-live="polite" hidden>Copy</button>
+          <pre class="bibtex"><code id="bibtex-code">@misc{tan2026boxboxrecursiveharnessselfimprovement,
+  title = {BOXBOX: Recursive Harness Self-Improvement for
+           Long-Running Performance Optimization},
+  author = {Yuhao Tan and Hanyun Jiang and Fangkai Yang and
+            Yuan Yao and Taolue Chen and Bo Qiao and Yu Kang and
+            Lu Wang and Pu Zhao and Xiaoxing Ma and Qingwei Lin and
+            Saravan Rajmohan and Qi Zhang},
+  year = {2026},
+  eprint = {2611.09218},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.SE},
+  url = {https://arxiv.org/abs/2611.09218}
+}</code></pre>
+          <p class="copy-status" id="bibtex-copy-status" role="status"></p>
+        </div>
+      </section>
+    </main>
+    <script src="site.js" defer></script>
+  </body>
+</html>

@@ -23,7 +23,7 @@ This repo hosts multiple open-source codes of the [Microsoft DKI LLM Group](http
 ### Agent Harnesses
 
 > **[BOXBOX: Recursive Harness Self-Improvement for Long-Running Performance Optimization](BOXBOX)**
-> Yuhao Tan, Hanyun Jiang, Fangkai Yang, Yuan Yao, Taolue Chen, Bo Qiao, Yu Kang, Lu Wang, Pu Zhao, Xiaoxing Ma, Qingwei Lin, Saravan Rajmohan, Qi Zhang. [arXiv 2026](https://arxiv.org/abs/2611.09218).
+> Yuhao Tan, Hanyun Jiang, Fangkai Yang, Yuan Yao, Taolue Chen, Bo Qiao, Yu Kang, Lu Wang, Pu Zhao, Xiaoxing Ma, Qingwei Lin, Saravan Rajmohan, Qi Zhang. [arXiv 2026](https://arxiv.org/abs/2611.09218) · [Project](https://microsoft.github.io/DKI_LLM/boxbox/).
 
 ### Deep Research
 
