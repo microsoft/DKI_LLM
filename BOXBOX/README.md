@@ -1,6 +1,6 @@
 # BOXBOX
 
-[Paper](https://arxiv.org/abs/2611.09218) · [Project website](https://aka.ms/boxbox)
+[Paper](https://arxiv.org/abs/2611.09218) · [Project website](https://microsoft.github.io/DKI_LLM/boxbox/)
 
 BOXBOX is a mechanism for agent-triggered harness revision, validation, hot
 reloading, and recovery. Different harnesses can implement it in their own
